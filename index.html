@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>今夜のライブは、もう始まってる。｜会員登録なしで覗けるライブチャット【2026年版】</title>
+<meta name="description" content="コメント、投げ銭、ゴール達成。実際のライブ配信の画面をそのまま紹介。会員登録なしで、今夜のライブをそのまま覗ける。">
+<style>
+  :root{
+    --bg:#0b0c12; --bg2:#11131b; --card:#181b25; --line:#2a2f40;
+    --text:#f2f3f7; --muted:#b3b9cc; --pink:#ff4f8b; --pink2:#ff86ad;
+    --gold:#ffd166; --ok:#7ee0a8; --blue:#6fb7ff;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:var(--bg); color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Yu Gothic UI","Meiryo",sans-serif;
+    line-height:1.85; -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:480px; margin:0 auto; background:var(--bg); padding-bottom:88px}
+  section{padding:26px 16px}
+  h1,h2,h3{line-height:1.45; margin:0 0 10px}
+  h2{font-size:20px}
+  h2 .em{color:var(--pink2)}
+  p{margin:0 0 12px; font-size:14px}
+  .muted{color:var(--muted); font-size:12px}
+  .center{text-align:center}
+  .small{font-size:11px; color:var(--muted)}
+
+  /* HERO */
+  .hero{
+    padding:24px 16px 20px;
+    background:
+      radial-gradient(120% 80% at 50% -10%, rgba(255,79,139,.32), transparent 60%),
+      linear-gradient(180deg,#151826 0%, #0b0c12 100%);
+    border-bottom:1px solid var(--line);
+  }
+  .badge{
+    display:inline-block; font-size:11px; font-weight:700;
+    background:rgba(255,79,139,.16); color:var(--pink2);
+    border:1px solid rgba(255,79,139,.45); border-radius:999px; padding:4px 12px; margin-bottom:12px;
+  }
+  .hero h1{font-size:27px; font-weight:800; margin-bottom:8px}
+  .hero h1 .pink{color:var(--pink)}
+  .hero .sub{font-size:14px; color:#dfe3f0; margin-bottom:16px}
+
+  /* live shot */
+  .shot{position:relative; border-radius:14px; overflow:hidden; border:1px solid var(--line); background:#000; box-shadow:0 12px 32px rgba(0,0,0,.5)}
+  .shot img{display:block; width:100%; height:auto}
+  .shot .live{
+    position:absolute; left:10px; top:10px; z-index:2;
+    display:inline-flex; align-items:center; gap:5px;
+    font-size:10.5px; font-weight:800; letter-spacing:.06em;
+    background:rgba(255,40,80,.92); color:#fff; padding:3px 9px; border-radius:5px;
+  }
+  .shot .live::before{content:""; width:6px; height:6px; border-radius:50%; background:#fff; animation:blink 1.2s infinite}
+  @keyframes blink{50%{opacity:.25}}
+  .shot .viewers{
+    position:absolute; right:10px; top:10px; z-index:2;
+    font-size:10.5px; font-weight:700; color:#fff;
+    background:rgba(0,0,0,.6); border:1px solid rgba(255,255,255,.18);
+    padding:3px 8px; border-radius:5px;
+  }
+  .shot .cap{
+    position:absolute; left:10px; bottom:10px; z-index:2;
+    font-size:10px; color:#fff; background:rgba(0,0,0,.62); padding:3px 8px; border-radius:5px;
+  }
+
+  /* CTA */
+  .btn{
+    display:block; text-align:center; text-decoration:none;
+    background:linear-gradient(135deg,var(--pink),#ff6f6f);
+    color:#fff; font-weight:800; font-size:16px; letter-spacing:.03em;
+    padding:16px 14px; border-radius:999px; margin:14px 0 6px;
+    box-shadow:0 8px 22px rgba(255,79,139,.35);
+  }
+  .btn small{display:block; font-weight:500; font-size:11px; opacity:.9; margin-top:2px}
+
+  /* live card */
+  .live-card{
+    background:var(--card); border:1px solid var(--line); border-radius:16px;
+    overflow:hidden; margin:18px 0 0; box-shadow:0 8px 24px rgba(0,0,0,.28);
+  }
+  .live-body{padding:14px 14px 16px}
+  .live-tag{
+    display:inline-block; font-size:10.5px; font-weight:800; color:var(--pink2);
+    background:rgba(255,79,139,.12); border:1px solid rgba(255,79,139,.35);
+    border-radius:5px; padding:2px 8px; margin-bottom:8px;
+  }
+  .live-body h3{font-size:16.5px; font-weight:800; margin:0 0 6px}
+  .live-desc{font-size:12.5px; color:var(--muted); margin:0 0 12px}
+
+  /* comments */
+  .cmts{display:flex; flex-direction:column; gap:6px; margin:0 0 12px}
+  .cmt{
+    display:flex; align-items:flex-start; gap:7px;
+    background:rgba(255,255,255,.035); border:1px solid var(--line);
+    border-radius:10px; padding:6px 9px; font-size:12.5px; line-height:1.6;
+  }
+  .cmt .ava{
+    flex:0 0 22px; width:22px; height:22px; border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    font-size:10px; font-weight:800; color:#fff; margin-top:1px;
+  }
+  .cmt .who{display:block; font-size:10px; color:var(--muted); line-height:1.2}
+  .cmt .txt{color:#eef0f6}
+  .a1{background:#ff5c8a}.a2{background:#6fa8ff}.a3{background:#ffb347}.a4{background:#7ed6a5}.a5{background:#b388ff}.a6{background:#ff8a65}
+  .cmt.sys{
+    background:rgba(255,209,102,.08); border-color:rgba(255,209,102,.35); color:var(--gold);
+    font-weight:700;
+  }
+  .cmt.sys .txt{color:var(--gold)}
+
+  /* chips row */
+  .chips{display:flex; flex-wrap:wrap; gap:6px; margin:0 0 12px}
+  .chips span{
+    font-size:10.5px; color:#ffd9e5; background:rgba(255,79,139,.12);
+    border:1px solid rgba(255,79,139,.35); border-radius:999px; padding:2px 9px;
+  }
+  .chips span.gold{color:#ffe7ad; background:rgba(255,209,102,.1); border-color:rgba(255,209,102,.4)}
+
+  .mini-cta{
+    display:block; text-align:center; text-decoration:none;
+    font-size:13px; font-weight:800; color:#fff;
+    border:1.5px solid var(--pink); border-radius:999px; padding:10px;
+  }
+
+  /* how to */
+  .cards{display:flex; flex-direction:column; gap:10px; margin-top:12px}
+  .card{background:var(--card); border:1px solid var(--line); border-radius:14px; padding:14px}
+  .card h3{font-size:15px; margin:0 0 4px}
+  .card p{margin:0; font-size:12.5px; color:var(--muted)}
+
+  /* steps */
+  .steps{counter-reset:s; margin:12px 0 0; padding:0; list-style:none}
+  .steps li{position:relative; background:var(--card); border:1px solid var(--line); border-radius:14px; padding:14px 14px 12px 52px; margin-bottom:9px}
+  .steps li::before{
+    counter-increment:s; content:counter(s);
+    position:absolute; left:13px; top:14px; width:28px; height:28px; line-height:28px; text-align:center;
+    border-radius:50%; background:var(--pink); color:#fff; font-weight:800; font-size:13px;
+  }
+  .steps strong{display:block; font-size:14.5px}
+  .steps span{font-size:12.5px; color:var(--muted)}
+
+  /* FAQ */
+  details{background:var(--card); border:1px solid var(--line); border-radius:12px; padding:11px 14px; margin-bottom:8px}
+  summary{cursor:pointer; font-weight:700; font-size:14px; list-style:none; display:flex; gap:8px}
+  summary::-webkit-details-marker{display:none}
+  summary::before{content:"Q"; color:var(--pink2); font-weight:800}
+  details p{margin:9px 0 0; font-size:13px; color:#dfe3f0}
+
+  .final{background:linear-gradient(180deg, rgba(255,79,139,.16), transparent); border-top:1px solid var(--line); border-bottom:1px solid var(--line)}
+  .final h2{font-size:22px}
+
+  footer{padding:20px 16px 28px; color:var(--muted); font-size:11px; line-height:1.8}
+  footer .pr{font-weight:700; color:#fff}
+  .disclaimer{border-top:1px solid var(--line); padding-top:12px; margin-top:8px}
+
+  .sticky{
+    position:fixed; left:0; right:0; bottom:0; z-index:50;
+    background:rgba(11,12,18,.93); backdrop-filter:blur(8px);
+    border-top:1px solid var(--line); padding:8px 12px calc(8px + env(safe-area-inset-bottom));
+  }
+  .sticky-in{max-width:480px; margin:0 auto; display:flex; gap:8px; align-items:center}
+  .sticky .txt{flex:1; font-size:11px; color:var(--muted); line-height:1.4}
+  .sticky .txt strong{display:block; color:#fff; font-size:12px}
+  .sticky a{flex:0 0 auto; text-decoration:none; font-weight:800; font-size:13.5px; background:linear-gradient(135deg,var(--pink),#ff6f6f); color:#fff; padding:12px 16px; border-radius:999px; white-space:nowrap}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- HERO -->
+  <header class="hero">
+    <span class="badge">会員登録なしで覗ける</span>
+    <h1>今夜のライブは、<br><span class="pink">もう始まってる。</span></h1>
+    <p class="sub">コメント、投げ銭、ゴール達成。<br>会員登録なしで、そのまま覗ける。</p>
+
+    <a class="btn" href="https://go.whitetrafsa.com?userId=e98e77a87a59446ff23095d52df54ac2f727872ec3da750cf8dc8a8367205a60" target="_blank" rel="noopener sponsored">会員登録なしで覗く<small>登録はあとからでいい／チャットするなら無料登録</small></a>
+    <p class="small center">※PR</p>
+  </header>
+
+  <!-- PICK UP LIVE -->
+  <section>
+    <h2>今夜の<span class="em">ピックアップ・ライブ</span></h2>
+    <p class="muted">実際に流れていた画面と、そのときのコメントをそのまま紹介。</p>
+
+    <!-- LIVE 2（1番目に表示） -->
+    <article class="live-card">
+      <div class="shot">
+        <span class="live">LIVE</span>
+        <span class="viewers">ゴール達成</span>
+        <img src="img/live2.png" alt="emiri_chanのライブ配信画面">
+      </div>
+      <div class="live-body">
+        <span class="live-tag">ゴール達成／お尻見せ</span>
+        <h3>「おっぱいデカッ！」ゴール達成でお尻見せ。コメントが止まらない</h3>
+        <p class="live-desc">45コインのギフトをきっかけに一気に盛り上がる。ゴール達成の瞬間、コメント欄が大興奮。</p>
+        <div class="cmts">
+          <div class="cmt"><span class="ava a1">s</span><div><span class="who">saihon</span><span class="txt">おっぱいデカッ！</span></div></div>
+          <div class="cmt"><span class="ava a2">p</span><div><span class="who">piyokun</span><span class="txt">細いのに大きい！想像超えてきた</span></div></div>
+          <div class="cmt"><span class="ava a3">s</span><div><span class="who">saku0823</span><span class="txt">何カップですか？ hカップ？</span></div></div>
+          <div class="cmt"><span class="ava a4">M</span><div><span class="who">M01gepi</span><span class="txt">えっちっぽい</span></div></div>
+          <div class="cmt sys"><span class="ava a5">★</span><div><span class="txt">ゴール達成！ 新しいゴール：150コイン「お尻見せ」</span></div></div>
+        </div>
+        <div class="chips"><span>45コイン プレゼント</span><span class="gold">ゴール達成</span><span>プライベート 150コイン</span></div>
+        <a class="mini-cta" href="https://go.whitetrafsa.com?userId=e98e77a87a59446ff23095d52df54ac2f727872ec3da750cf8dc8a8367205a60" target="_blank" rel="noopener sponsored">この部屋を覗く →</a>
+      </div>
+    </article>
+
+    <!-- LIVE 1（2番目に表示） -->
+    <article class="live-card">
+      <div class="shot">
+        <span class="live">LIVE</span>
+        <span class="viewers">295人 視聴中</span>
+        <img src="img/live1.png" alt="CherrySmirkXXXのライブ配信画面">
+      </div>
+      <div class="live-body">
+        <span class="live-tag">オナニー配信／同時視聴295人</span>
+        <h3>295人に見られながらオナニー。</h3>
+        <p class="live-desc">アメリカ、欧州、アジア…世界中の配信者が24時間ライブ中。今夜も295人に見られながら、この人気キャストがオナニー配信をしている。</p>
+        <div class="chips">
+          <span>世界各国</span><span>LIVE 295人</span><span class="gold">プライベートチャット対応</span><span>動画 98本</span><span>画像 59枚</span>
+        </div>
+        <a class="mini-cta" href="https://go.whitetrafsa.com?userId=e98e77a87a59446ff23095d52df54ac2f727872ec3da750cf8dc8a8367205a60" target="_blank" rel="noopener sponsored">この部屋を覗く →</a>
+      </div>
+    </article>
+
+    <!-- LIVE 3 -->
+    <article class="live-card">
+      <div class="shot">
+        <span class="live">LIVE</span>
+        <span class="viewers">高バイブ10秒</span>
+        <img src="img/live3.png" alt="Kanon_80のライブ配信画面">
+      </div>
+      <div class="live-body">
+        <span class="live-tag">清楚系／人妻</span>
+        <h3>清楚な人妻がLovenseで…「朝からそんな卑猥なポーズ見せていいの」</h3>
+        <p class="live-desc">高バイブレーションを10秒。11コインのギフトが連続し、清楚な見た目とのギャップにコメント欄が沸く。</p>
+        <div class="cmts">
+          <div class="cmt"><span class="ava a1">J</span><div><span class="who">Jitteryspammer</span><span class="txt">人妻が朝からそんな卑猥なポーズを見せていいの</span></div></div>
+          <div class="cmt"><span class="ava a2">J</span><div><span class="who">Jitteryspammer</span><span class="txt">かのんさんの仕草もとても清楚です</span></div></div>
+          <div class="cmt"><span class="ava a3">P</span><div><span class="who">PT_Gege</span><span class="txt">あなたが立ち上がる姿が好きです</span></div></div>
+          <div class="cmt"><span class="ava a4">m</span><div><span class="who">matukiy012</span><span class="txt">髪短いとさらに清楚ですよね</span></div></div>
+          <div class="cmt sys"><span class="ava a5">★</span><div><span class="txt">PT_Gege さんが 11コインをプレゼント</span></div></div>
+        </div>
+        <div class="chips"><span>高バイブレーション 10秒</span><span class="gold">11コイン連続ギフト</span><span>動画34本</span></div>
+        <a class="mini-cta" href="https://go.whitetrafsa.com?userId=e98e77a87a59446ff23095d52df54ac2f727872ec3da750cf8dc8a8367205a60" target="_blank" rel="noopener sponsored">この部屋を覗く →</a>
+      </div>
+    </article>
+
+    <!-- LIVE 4 -->
+    <article class="live-card">
+      <div class="shot">
+        <span class="live">LIVE</span>
+        <span class="viewers">ゴール達成</span>
+        <img src="img/live4.png" alt="mio-moon7のライブ配信画面">
+      </div>
+      <div class="live-body">
+        <span class="live-tag">潮吹き／ゴール達成</span>
+        <h3>294コインでゴール到達！「潮吹き開始!!!!!」の瞬間</h3>
+        <p class="live-desc">50コインのギフトが飛び交い、ゴール達成の瞬間にコメント欄が大興奮。常連同士のやり取りも見どころ。</p>
+        <div class="cmts">
+          <div class="cmt"><span class="ava a1">G</span><div><span class="who">GINiichirou</span><span class="txt">目から涙、マンから潮</span></div></div>
+          <div class="cmt"><span class="ava a2">s</span><div><span class="who">shima-dolphin</span><span class="txt">ほっこりしますね</span></div></div>
+          <div class="cmt"><span class="ava a3">G</span><div><span class="who">GINiichirou</span><span class="txt">よく我慢しました</span></div></div>
+          <div class="cmt sys"><span class="ava a5">★</span><div><span class="txt">294コインでゴール：潮吹き開始!!!!!</span></div></div>
+        </div>
+        <div class="chips"><span>50コイン プレゼント</span><span class="gold">294コインでゴール</span><span>プライベート 120コイン</span></div>
+        <a class="mini-cta" href="https://go.whitetrafsa.com?userId=e98e77a87a59446ff23095d52df54ac2f727872ec3da750cf8dc8a8367205a60" target="_blank" rel="noopener sponsored">この部屋を覗く →</a>
+      </div>
+    </article>
+
+    <!-- LIVE 5 -->
+    <article class="live-card">
+      <div class="shot">
+        <span class="live">LIVE</span>
+        <span class="viewers">高バイブ12秒</span>
+        <img src="img/live5.png" alt="eikO-2222のライブ配信画面">
+      </div>
+      <div class="live-body">
+        <span class="live-tag">Lovense／おもちゃ</span>
+        <h3>新しいLovenseをお迎え。「しゃぶって」コメントで盛り上がる人気部屋</h3>
+        <p class="live-desc">55コインのギフトから12秒のバイブレーション。常連のコメントで部屋が一体になっていく。</p>
+        <div class="cmts">
+          <div class="cmt"><span class="ava a1">M</span><div><span class="who">MilanMilan2025</span><span class="txt">しゃぶって</span></div></div>
+          <div class="cmt"><span class="ava a2">M</span><div><span class="who">MilanMilan2025</span><span class="txt">しゃぶってほしい</span></div></div>
+          <div class="cmt"><span class="ava a3">M</span><div><span class="who">MilanMilan2025</span><span class="txt">れいこにしゃぶってほしい</span></div></div>
+          <div class="cmt"><span class="ava a4">y</span><div><span class="who">yukiponpon</span><span class="txt">可愛い</span></div></div>
+          <div class="cmt sys"><span class="ava a5">★</span><div><span class="txt">MilanMilan2025 さんが 55コインをプレゼント</span></div></div>
+        </div>
+        <div class="chips"><span>高バイブレーション 12秒</span><span class="gold">55コイン プレゼント</span><span>プライベート 120コイン</span></div>
+        <a class="mini-cta" href="https://go.whitetrafsa.com?userId=e98e77a87a59446ff23095d52df54ac2f727872ec3da750cf8dc8a8367205a60" target="_blank" rel="noopener sponsored">この部屋を覗く →</a>
+      </div>
+    </article>
+  </section>
+
+  <!-- ライブの楽しみ方 -->
+  <section style="background:var(--bg2); border-top:1px solid var(--line); border-bottom:1px solid var(--line)">
+    <h2>ライブチャットの<span class="em">楽しみ方</span></h2>
+    <p class="muted">まずは登録なしで見るだけでもOK。話したくなったら無料登録。</p>
+    <div class="cards">
+      <div class="card"><h3>チャットで話しかける</h3><p>コメントを送ると、配信者が反応してくれることも。見るだけじゃなく、会話に参加できる。</p></div>
+      <div class="card"><h3>投げ銭・ギフトで反応を見る</h3><p>コインを送ると、バイブレーションやポーズなど、その場で反応が返ってくる。金額は自分で決められる。</p></div>
+      <div class="card"><h3>ゴール達成の瞬間を一緒に見る</h3><p>「あと〇コインで〇〇」のゴール達成に向けて、コメント欄ごと盛り上がる。その場にいる感覚がたまらない。</p></div>
+    </div>
+  </section>
+
+  <!-- 参加の流れ -->
+  <section>
+    <h2>参加は<span class="em">3ステップ</span>だけ</h2>
+    <ol class="steps">
+      <li><strong>まずは覗く（登録不要）</strong><span>会員登録なしでライブを見れる。気になる部屋を開くだけ。</span></li>
+      <li><strong>チャットするなら無料登録</strong><span>話しかけたくなったら、メールかGoogleアカウントで数分。</span></li>
+      <li><strong>投げ銭・ギフトで参加</strong><span>使うコインは自分で決められる。見るだけなら0円。</span></li>
+    </ol>
+  </section>
+
+  <!-- FAQ -->
+  <section style="background:var(--bg2); border-top:1px solid var(--line); border-bottom:1px solid var(--line)">
+    <h2>よくある質問</h2>
+    <details><summary>登録しなくても見れる？</summary><p>見れるよ。会員登録なしでそのまま覗ける。話しかけたくなったら、そのときに無料登録すればOK。</p></details>
+    <details><summary>登録は本当に無料？</summary><p>登録は無料。無料で見られる部屋もあるよ。投げ銭・プライベートショーは有料だけど、使わなければ0円で済む。</p></details>
+    <details><summary>英語しか話せなくても大丈夫？</summary><p>画面は日本語にできるし、コメントも翻訳アプリでOK。日本語で話す配信者もいるよ。</p></details>
+    <details><summary>どんな配信者がいるの？</summary><p>清楚系、人妻、ギャル、コスプレなどいろいろ。カテゴリや検索で好みの子が見つけやすい。</p></details>
+    <details><summary>コメントに参加しなくてもいい？</summary><p>もちろん。見るだけでもOK。挨拶だけ送ってみるのが最初の一歩。</p></details>
+    <details><summary>実際に会えるの？</summary><p>ライブチャットは画面越しで楽しむサービス。会える保証はないよ。そこを期待しすぎないほうが気楽。</p></details>
+    <details><summary>無料トークンはもらえる？</summary><p>キャンペーンで無料トークンの配布がある時期もあるよ。条件・時期はサイトで確認してね。</p></details>
+  </section>
+
+  <!-- FINAL CTA -->
+  <section class="final">
+    <h2 class="center">もう、<span style="color:var(--pink)">覗くだけ。</span></h2>
+    <p class="center">会員登録なしで見れる。部屋を開いて、コメントを眺める。それだけでいい。</p>
+    <a class="btn" href="https://go.whitetrafsa.com?userId=e98e77a87a59446ff23095d52df54ac2f727872ec3da750cf8dc8a8367205a60" target="_blank" rel="noopener sponsored">会員登録なしで覗く<small>登録はあとからでいい／チャットするなら無料登録</small></a>
+    <p class="small center">※PR／当ページはアフィリエイト広告を含みます</p>
+  </section>
+
+  <footer>
+    <p class="pr">PR：このページにはアフィリエイト広告を含みます。</p>
+    <p>画像は実際のライブ配信画面のスクリーンショットです。配信者名・コメント・数値は撮影当時のものであり、現在の内容とは異なる場合があります。</p>
+    <p>本ページの内容は2026年12月時点の情報です。料金・条件は変更される場合があります。18歳以上対象。</p>
+    <p class="disclaimer">サイト名・サービス名は各社の商標です。記載の内容は当方の主観を含みます。</p>
+  </footer>
+</div>
+
+<div class="sticky">
+  <div class="sticky-in">
+    <div class="txt"><strong>会員登録なしで覗ける</strong>もう、覗くだけ。</div>
+    <a href="https://go.whitetrafsa.com?userId=e98e77a87a59446ff23095d52df54ac2f727872ec3da750cf8dc8a8367205a60" target="_blank" rel="noopener sponsored">覗く</a>
+  </div>
+</div>
+
+</body>
+</html>
